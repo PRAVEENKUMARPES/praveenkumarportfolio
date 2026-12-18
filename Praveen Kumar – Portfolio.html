@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Praveen Kumar – Machine Learning Engineer</title>
+<meta name="claude:search" content="Personal portfolio of Praveen Kumar, a Bengaluru machine learning engineer working on predictive maintenance and sensor-data anomaly detection. The hero shows a live sensor signal where visitors can inject a fault and watch it get flagged. Light and dark themes, sections for experience, projects, skills and contact. Similar to a developer or engineer resume website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f6; --surface:#ffffff; --ink:#16233b; --muted:#53627a; --line:#cfd8e3;
+  --signal:#1f4fe0; --fault:#d6194a;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1a2e;--surface:#16243d;--ink:#e8eef8;--muted:#9fb0c8;--line:#2a3b58;--signal:#6c90ff;--fault:#ff5b82}
+}
+:root[data-theme="dark"]{--bg:#0f1a2e;--surface:#16243d;--ink:#e8eef8;--muted:#9fb0c8;--line:#2a3b58;--signal:#6c90ff;--fault:#ff5b82}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;line-height:1.1;margin:0}
+a{color:var(--signal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;gap:1rem;flex-wrap:wrap}
+nav b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.15rem}
+nav .links{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--ink)}
+.theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.25rem .8rem;font:inherit;font-size:.9rem;cursor:pointer}
+.hero{padding:3rem 0 2.5rem}
+.hero h1{font-size:clamp(2.3rem,6.4vw,4.6rem);font-weight:700;letter-spacing:-.02em;max-width:17em}
+.hero p.lead{max-width:38em;color:var(--muted);font-size:1.15rem;margin:1.25rem 0 0}
+.scope{margin-top:2rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.scope canvas{display:block;width:100%;height:190px}
+.scope .bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:.7rem 1rem;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+.scope button{background:var(--fault);color:#fff;border:0;border-radius:4px;padding:.5rem 1rem;font:500 .95rem "IBM Plex Sans",sans-serif;cursor:pointer}
+#status{font-variant-numeric:tabular-nums}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.75rem}
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:4px;text-decoration:none;font-weight:500;border:1px solid var(--ink);color:var(--ink)}
+.btn.main{background:var(--signal);border-color:var(--signal);color:#fff}
+section{padding:3.2rem 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:1.5rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.two p{margin:0 0 1rem;max-width:34em}
+.facts{margin:0;padding:0;list-style:none}
+.facts li{padding:.6rem 0;border-bottom:1px solid var(--line)}
+.facts span{display:block;color:var(--muted);font-size:.9rem}
+.tl{position:relative;margin-left:.4rem;padding-left:1.6rem;border-left:2px solid var(--line)}
+.job{position:relative;margin-bottom:2.2rem}
+.job::before{content:"";position:absolute;left:calc(-1.6rem - 7px);top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--signal);border:2px solid var(--bg)}
+.job h3{font-size:1.35rem}
+.job .meta{color:var(--muted);font-size:.95rem;margin:.2rem 0 .7rem}
+.job ul{margin:0;padding-left:1.1rem;max-width:44em}
+.job li{margin-bottom:.35rem}
+.proj{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem;padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.proj:first-of-type{padding-top:0}
+.proj .when{color:var(--muted);font-size:.95rem}
+.proj h3{font-size:1.3rem;margin-bottom:.4rem}
+.proj p{margin:0 0 .7rem;max-width:42em}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tags span{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:.1rem .6rem;font-size:.88rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.6rem 2rem}
+.skills h3{font-size:1.1rem;margin-bottom:.5rem}
+.skills p{margin:0;color:var(--muted)}
+.contact{font-size:clamp(1.3rem,3.4vw,2rem);font-family:"Bricolage Grotesque",sans-serif;word-break:break-word}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media (max-width:700px){.two,.proj{grid-template-columns:1fr;gap:.5rem}.two{gap:1.5rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <b>Praveen Kumar</b>
+  <div class="links">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    <button class="theme" id="theme" type="button">Switch theme</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>I build ML that spots machine failures before they happen.</h1>
+  <p class="lead">Machine learning engineer in Bengaluru. I work on predictive maintenance with AutoML and Python, and I come from an electrical and embedded systems background, so I understand the sensors behind the data.</p>
+  <div class="scope" aria-label="Live demo of a sensor signal with anomaly detection">
+    <canvas id="cv" role="img" aria-label="A moving sensor signal. Faults appear as spikes and are flagged in red."></canvas>
+    <div class="bar">
+      <span id="status">Monitoring: signal normal</span>
+      <button id="inject" type="button">Inject a fault</button>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="btn main" href="#projects">See my projects</a>
+    <a class="btn" href="mailto:weboraweb7@gmail.com">Email me</a>
+  </div>
+</header>
+
+<section id="about">
+  <h2>About</h2>
+  <div class="two">
+    <div>
+      <p>I started in electronics: motors, microcontrollers and control systems. Today I use that hardware sense to build machine learning models on real industrial data, from cleaning datasets in SQL to checking a model is reliable before it ships.</p>
+      <p>I'm also exploring generative AI, including prompt engineering and AI-powered analysis of technical documents.</p>
+    </div>
+    <ul class="facts">
+      <li><span>Education</span>B.Tech, Electrical and Electronics Engineering (Embedded Systems), PES University, 2025</li>
+      <li><span>Focus</span>Predictive maintenance, anomaly detection, sensor data</li>
+      <li><span>Based in</span>Bengaluru, Karnataka, India</li>
+    </ul>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="tl">
+    <div class="job">
+      <h3>Electrical Engineer, ABCO Engineers</h3>
+      <div class="meta">Dec 2025 – Apr 2026</div>
+      <ul>
+        <li>Designed VFD-based hoist motor control systems with PLC logic and encoder feedback.</li>
+        <li>Implemented safety logic: emergency stops, limit switches and overload protection.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>Machine Learning Engineer, Accure Inc.</h3>
+      <div class="meta">Feb 2025 – Present · Full-time, hybrid · Bengaluru</div>
+      <ul>
+        <li>Develop machine failure detection models with AutoML and predictive analytics for real industrial use cases.</li>
+        <li>Use Python and SQL for preprocessing, analysis and dataset handling across end-to-end ML workflows.</li>
+        <li>Apply classification and feature selection to improve model quality.</li>
+        <li>Validate models with accuracy, precision, recall and F1-score before deployment.</li>
+        <li>Work on AI-powered analysis of technical documents and explore generative AI.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <article class="proj">
+    <div class="when">Jun 2024 – Feb 2025</div>
+    <div>
+      <h3>Intelligent Sensor Monitoring and Anomaly Detection</h3>
+      <p>Collected and analysed sensor data to find normal operating patterns and abnormal readings, then applied ML anomaly detection and compared its predictions with measured values.</p>
+      <div class="tags"><span>Python</span><span>ML</span><span>Arduino</span><span>STM32</span></div>
+    </div>
+  </article>
+  <article class="proj">
+    <div class="when">Mar 2024 – May 2024</div>
+    <div>
+      <h3>Machine Learning-Based Motor Performance Analysis</h3>
+      <p>Studied how motor performance changes under different operating conditions and used data-driven methods to flag abnormal behaviour, checked against simulated and measured data.</p>
+      <div class="tags"><span>Python</span><span>MATLAB</span></div>
+    </div>
+  </article>
+  <article class="proj">
+    <div class="when">Aug 2023 – Feb 2024</div>
+    <div>
+      <h3>AI-Based Temperature Prediction and Smart Fan Control</h3>
+      <p>Built a sensor system that collects live temperature data, trained predictive models on historical readings, and explored linking predictions to automatic fan-speed control.</p>
+      <div class="tags"><span>Python</span><span>Arduino</span><span>STM32</span></div>
+    </div>
+  </article>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div><h3>Programming</h3><p>Python, SQL</p></div>
+    <div><h3>Machine learning</h3><p>Classification, feature selection, predictive analytics, AutoML, anomaly detection, model training and testing</p></div>
+    <div><h3>Model evaluation</h3><p>Accuracy, precision, recall, F1-score, validation</p></div>
+    <div><h3>Data analysis</h3><p>Pandas, NumPy, preprocessing, visualisation</p></div>
+    <div><h3>Generative AI</h3><p>Prompt engineering, AI-powered document analysis</p></div>
+    <div><h3>Hardware and tools</h3><p>Arduino, STM32, MATLAB, PLC and VFD control</p></div>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education and recognition</h2>
+  <div class="two">
+    <div>
+      <p><strong>PES University, Bengaluru</strong><br>B.Tech in Electrical and Electronics Engineering, Embedded Systems specialization. Graduated 2025.</p>
+      <p>Coursework: AI/ML, control systems, signals and systems, embedded system design, robotics, analog electronics.</p>
+    </div>
+    <ul class="facts">
+      <li><span>Certification</span>End-to-End No-Code AI: Data Engineering and ML (Accure AI)</li>
+      <li><span>Certification</span>Introduction to Embedded Systems Design (Alison)</li>
+      <li><span>Certification</span>Specialization in Embedded Systems (PES University)</li>
+      <li><span>Award</span>Distinction Award Scholarship, Semester 3, top 20% of the department</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Let's talk</h2>
+  <p>I'm open to machine learning and applied AI roles, especially where sensors and industrial data are involved.</p>
+  <p class="contact"><a href="mailto:weboraweb7@gmail.com">weboraweb7@gmail.com</a></p>
+  <p>Phone: <a href="tel:+917259616861">+91 72596 16861</a></p>
+</section>
+</div>
+<footer><div class="wrap">© 2026 Praveen Kumar · Bengaluru, India</div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement,tb=document.getElementById('theme');
+  tb.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(root.getAttribute('data-theme')!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+  var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),st=document.getElementById('status');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var W,H,dpr,N=400,buf=new Array(N).fill(0),t=0,fault=0,flagged=0,nextAuto=240;
+  function size(){dpr=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+  function sample(){
+    t++;
+    var v=Math.sin(t*.12)*.45+Math.sin(t*.031)*.15+(Math.random()-.5)*.08;
+    if(fault>0){v+=Math.sin(fault*.9)*(fault/18)*1.2+0.5*(fault/18);fault--;if(fault===0){flagged=60}}
+    return v;
+  }
+  function col(n){return getComputedStyle(root).getPropertyValue(n).trim()}
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle=col('--line');ctx.lineWidth=1;
+    for(var y=0;y<=4;y++){ctx.beginPath();ctx.moveTo(0,y*H/4);ctx.lineTo(W,y*H/4);ctx.stroke()}
+    ctx.strokeStyle=col('--signal');ctx.lineWidth=2;ctx.beginPath();
+    var bad=[];
+    for(var i=0;i<N;i++){
+      var x=i/(N-1)*W,y=H/2-buf[i]*H*.36;
+      if(Math.abs(buf[i])>.85)bad.push([x,y]);
+      i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+    }
+    ctx.stroke();
+    ctx.strokeStyle=col('--fault');ctx.fillStyle=col('--fault');ctx.lineWidth=2;
+    if(bad.length){
+      var m=bad[Math.floor(bad.length/2)];
+      ctx.beginPath();ctx.arc(m[0],m[1],11,0,7);ctx.stroke();
+      ctx.font='500 13px "IBM Plex Sans",sans-serif';ctx.fillText('anomaly',Math.min(m[0]+16,W-70),Math.max(m[1],20));
+    }
+    var active=bad.length>0;
+    st.textContent=active?'Anomaly detected: signal outside normal range':'Monitoring: signal normal';
+    st.style.color=active?col('--fault'):'';
+  }
+  function tick(){
+    buf.shift();buf.push(sample());
+    if(!reduce&&--nextAuto<=0){fault=18;nextAuto=500+Math.random()*300}
+    draw();requestAnimationFrame(tick);
+  }
+  document.getElementById('inject').addEventListener('click',function(){
+    if(reduce){for(var k=N-60;k<N-40;k++)buf[k]=1.1;draw();setTimeout(function(){for(var k=N-60;k<N-40;k++)buf[k]=0;draw()},2500)}
+    else fault=18;
+  });
+  for(var i=0;i<N;i++){buf.shift();buf.push(sample())}
+  addEventListener('resize',size);size();
+  if(!reduce)requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
